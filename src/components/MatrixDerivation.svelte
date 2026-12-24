@@ -32,12 +32,12 @@
 </script>
 
 <div class="card">
-  <div class="card-title">Generator polynomial</div>
+  <h2 class="card-title">Generator polynomial</h2>
   <PolynomialPicker bind:bits={generator} bind:error={polyError} presetId="crc3-gsm" />
 </div>
 
 <div class="card">
-  <div class="card-title">Message length</div>
+  <h2 class="card-title">Message length</h2>
   <div class="controls">
     <div class="field" style="max-width:180px">
       <label for="k-input">k (message bits)</label>
@@ -55,7 +55,7 @@
   <div class="error-box">{result.error}</div>
 {:else if g}
   <div class="card">
-    <div class="step-head"><span class="step-num">1</span><h3>Non-systematic G: every row is a shift of g(x)</h3></div>
+    <div class="step-head"><span class="step-num">1</span><h2>Non-systematic G: every row is a shift of g(x)</h2></div>
     <p class="note">
       The code is the set of all multiples of g(x) with degree below n. A basis is therefore
       g(x), g(x)·x, …, g(x)·x<sup>k−1</sup> — literally g(x) slid one place right per row. This is
@@ -83,7 +83,7 @@
   </div>
 
   <div class="card">
-    <div class="step-head"><span class="step-num">2</span><h3>Systematic G = [I<sub>k</sub> | P]</h3></div>
+    <div class="step-head"><span class="step-num">2</span><h2>Systematic G = [I<sub>k</sub> | P]</h2></div>
     <p class="note">
       A codeword is c(x) = m(x)·x<sup>r</sup> + [m(x)·x<sup>r</sup> mod g(x)] — message shifted up,
       remainder filled into the freed low bits. Feeding in one message bit at a time (m(x) =
@@ -132,7 +132,7 @@
   </div>
 
   <div class="card">
-    <div class="step-head"><span class="step-num">3</span><h3>Parity-check matrix H = [Pᵀ | I<sub>r</sub>]</h3></div>
+    <div class="step-head"><span class="step-num">3</span><h2>Parity-check matrix H = [Pᵀ | I<sub>r</sub>]</h2></div>
     <div class="scroll-x">
       <table>
         <tbody>
@@ -160,7 +160,7 @@
   </div>
 
   <div class="card instrument">
-    <div class="step-head"><span class="step-num">4</span><h3>Self-check: G·Hᵀ must be zero</h3></div>
+    <div class="step-head"><span class="step-num">4</span><h2>Self-check: G·Hᵀ must be zero</h2></div>
     <div class="check">
       <div class="check-text">
         <p>
@@ -190,7 +190,7 @@
   </div>
 
   <div class="card">
-    <div class="card-title">The other route</div>
+    <h2 class="card-title">The other route</h2>
     <p class="note" style="margin:0">
       You can also reach the systematic form by Gaussian elimination over GF(2) on the non-systematic
       G from step 1 — row-reduce the left k columns to the identity. Same matrix, same code. The
@@ -256,9 +256,6 @@
     position: relative;
     background: var(--accent-fill);
     border-color: var(--accent-fill);
-    color: #c9d0ff;
-  }
-  .cell.parity.on {
     color: #ffffff;
   }
 

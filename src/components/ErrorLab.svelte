@@ -236,7 +236,7 @@
 </script>
 
 <div class="card">
-  <div class="card-title">Frame</div>
+  <h2 class="card-title">Frame</h2>
   <div class="controls">
     <div class="field" style="max-width:150px">
       <label for="lab-mode">Input as</label>
@@ -273,7 +273,7 @@
 </div>
 
 <div class="card">
-  <div class="card-title">CRC generator</div>
+  <h2 class="card-title">CRC generator</h2>
   <PolynomialPicker bind:bits={generator} bind:error={polyError} presetId="crc8" />
 </div>
 
@@ -282,7 +282,7 @@
 {:else if data}
   <div class="lab-row">
   <div class="card">
-    <div class="card-title">Inject an error</div>
+    <h2 class="card-title">Inject an error</h2>
     <div class="button-row">
       <button onclick={injectSingle}>Single bit</button>
       <button onclick={injectRandom}>{randomCount} random bits</button>
@@ -336,10 +336,10 @@
       <div class="error-box">{polyError}</div>
     {:else if outcomes}
     <div class="card instrument scoreboard">
-      <div class="card-title">
+      <h2 class="card-title">
         Detection
         {#if actuallyCorrupt}<span class="tally">{outcomes.length - missedBy.length} caught · {missedBy.length} missed</span>{/if}
-      </div>
+      </h2>
       {#if !actuallyCorrupt}
         <p class="note">Frame is intact — every scheme should pass. Inject an error.</p>
       {/if}
@@ -375,7 +375,7 @@
 
   {#if catalogue}
     <div class="card">
-      <div class="card-title">Guaranteed misses for this setup</div>
+      <h2 class="card-title">Guaranteed misses for this setup</h2>
       <p class="note">
         Built from the current generator, frame length and unit width — every pattern below is
         verified against the scheme's own checker before it is shown, not just asserted from
@@ -453,7 +453,7 @@
 
   {#if outcomes}
     <div class="card burst">
-      <div class="card-title">Burst experiment</div>
+      <h2 class="card-title">Burst experiment</h2>
       <p class="note">
         CRC detects <em>every</em> burst up to r = {r} bits. At r + 1 = {r + 1} the escape
         probability is 2<sup>−{r - 1}</sup> = {(Math.pow(2, -(r - 1)) * 100).toPrecision(3)}%, and
@@ -523,9 +523,8 @@
     gap: 1rem;
   }
   .tally {
+    font-size: 0.875rem;
     font-weight: 400;
-    letter-spacing: 0.04em;
-    text-transform: none;
     color: var(--panel-muted);
   }
   .score {
@@ -641,7 +640,8 @@
     font-weight: 600;
   }
 
-  /* Error patterns are read for their shape, so they render as compact cells. */
+  /* Error patterns are read for their shape, so they render as compact cells with the digits
+     hidden; the flipped positions are listed underneath. */
   .pattern {
     display: flex;
     flex-direction: column;
@@ -656,8 +656,7 @@
   }
   .pattern :global(.bit) {
     height: 1.15rem;
-    font-size: 0.5rem;
-    color: var(--text-faint);
+    font-size: 0;
   }
   td.detail {
     font-family: var(--mono);

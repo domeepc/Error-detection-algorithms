@@ -14,6 +14,7 @@
   let tab = $state<'generate' | 'verify'>('generate');
   /** How the codeword is computed for display. Both routes give the same answer. */
   let method = $state<'matrix' | 'division'>('matrix');
+  let basis = $state<'systematic' | 'nonSystematic'>('systematic');
 
   // --- generate ---------------------------------------------------------------
   let mode = $state<InputMode>('binary');
@@ -72,12 +73,12 @@
 
 <div class="setup">
   <div class="card">
-    <div class="card-title">Generator polynomial</div>
+    <h2 class="card-title">Generator polynomial</h2>
     <PolynomialPicker bind:bits={generator} bind:error={polyError} />
   </div>
 
   <div class="card message">
-    <div class="card-title">Message</div>
+    <h2 class="card-title">Message</h2>
     <div class="controls">
       <div class="field">
         <span class="label" id="crc-mode-l">Input as</span>
@@ -134,7 +135,7 @@
     <div class="error-box">{result.error}</div>
   {:else if generated}
     <div class="card">
-      <div class="card-title">Result</div>
+      <h2 class="card-title">Result</h2>
       <dl class="kv">
         <dt>Message</dt>
         <dd><BitString bits={generated.message} /></dd>
@@ -169,7 +170,7 @@
     </div>
 
     <div class="card">
-      <div class="card-title">Method</div>
+      <h2 class="card-title">How it was computed</h2>
       <div class="segmented" role="group" aria-label="Method">
         <button class={method === 'matrix' ? 'primary' : ''} aria-pressed={method === 'matrix'} onclick={() => (method = 'matrix')}>
           Generator matrix (m·G)
@@ -183,15 +184,39 @@
         builds the codeword as a linear combination of basis rows; long division is the polynomial
         arithmetic the hardware performs. The site cross-checks one against the other.
       </p>
+      {#if method === 'matrix'}
+        <div class="field">
+          <span class="label" id="crc-basis-l">Basis</span>
+          <div class="segmented basis" role="group" aria-labelledby="crc-basis-l">
+            <button class={basis === 'systematic' ? 'primary' : ''} aria-pressed={basis === 'systematic'} onclick={() => (basis = 'systematic')}>
+              Systematic [I | P]
+            </button>
+            <button class={basis === 'nonSystematic' ? 'primary' : ''} aria-pressed={basis === 'nonSystematic'} onclick={() => (basis = 'nonSystematic')}>
+              Non-systematic (shifts of g)
+            </button>
+          </div>
+        </div>
+        <p class="note" style="margin-top:0.8rem">
+          {#if basis === 'systematic'}
+            G = [I<sub>{generated.message.length}</sub> | P] is {generated.message.length}×{generated.codeword.length}.
+            Encoding leaves the message visible in the first {generated.message.length} columns and puts
+            the CRC in the last {generated.width} — the same frame long division produces.
+          {:else}
+            Every row is g(x) shifted one place further right. This spans the same code, but the message
+            is scrambled into the codeword rather than appearing verbatim, so it is not what CRC uses on
+            the wire.
+          {/if}
+        </p>
+      {/if}
     </div>
 
     {#if method === 'matrix'}
       {#if generator}
-        <MatrixEncode message={generated.message} {generator} />
+        <MatrixEncode message={generated.message} {generator} {basis} />
       {/if}
     {:else}
       <div class="card">
-        <div class="card-title">Long division — message ÷ g(x)</div>
+        <h2 class="card-title">Long division — message ÷ g(x)</h2>
         <p class="note">
           Dividing the augmented message by <Polynomial bits={generator ?? []} />. Each row shows the
           generator XORed in at its alignment, then the working register that results. The bar marks
@@ -241,7 +266,7 @@
   {/if}
 {:else}
   <div class="card">
-    <div class="card-title">Received frame</div>
+    <h2 class="card-title">Received frame</h2>
     <div class="field">
       <label for="crc-received">Binary frame as received (message + FCS)</label>
       <input
@@ -301,7 +326,7 @@
     </div>
 
     <div class="card">
-      <div class="card-title">Received frame, split</div>
+      <h2 class="card-title">Received frame, split</h2>
       <dl class="kv">
         <dt>Message</dt>
         <dd><BitString bits={verified.message} /></dd>
@@ -318,7 +343,7 @@
     </div>
 
     <div class="card">
-      <div class="card-title">Long division — received frame ÷ g(x)</div>
+      <h2 class="card-title">Long division — received frame ÷ g(x)</h2>
       <DivisionTable division={verified.division} splitAt={verified.message.length} />
     </div>
   {/if}
@@ -343,6 +368,9 @@
     font-size: 0.875rem;
     font-weight: 500;
     color: var(--text-2);
+  }
+  .basis {
+    align-self: flex-start;
   }
   .data-input {
     font-size: 1.1rem;

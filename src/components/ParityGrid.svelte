@@ -126,7 +126,7 @@
 </script>
 
 <div class="card">
-  <div class="card-title">Data block</div>
+  <h2 class="card-title">Data block</h2>
 
   <div class="segmented" role="group" aria-label="Data block source" style="margin-bottom:1rem">
     <button class={source === 'binary' ? 'primary' : ''} onclick={() => (source = 'binary')}>
@@ -210,9 +210,9 @@
   {@const cols = shown.bitsPerRow}
   {@const missed = check.ok && flipped.size > 0}
   <div class="card">
-    <div class="card-title">
+    <h2 class="card-title">
       Parity block — {shown.rows.length} rows × {shown.bitsPerRow} bits
-    </div>
+    </h2>
     <p class="note">
       Each row is one data unit and carries its own VRC bit on the right. The LRC row underneath is
       parity down each column. Click any data bit to flip it — the VRC and LRC bits stay as

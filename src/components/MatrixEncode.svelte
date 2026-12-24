@@ -8,15 +8,15 @@
   interface Props {
     message: Bits;
     generator: Bits;
+    basis: 'systematic' | 'nonSystematic';
   }
 
-  let { message, generator }: Props = $props();
+  let { message, generator, basis }: Props = $props();
 
   /** Above this many rows the matrix is summarised rather than drawn in full. */
   const MAX_DRAWN_ROWS = 24;
 
   let showAllRows = $state(false);
-  let basis = $state<'systematic' | 'nonSystematic'>('systematic');
 
   const built = $derived.by(() => {
     try {
@@ -64,36 +64,13 @@
   <div class="error-box">{built.error}</div>
 {:else if g && enc && matrix}
   <div class="card">
-    <div class="card-title">Basis</div>
-    <div class="segmented" role="group" aria-label="Basis">
-      <button
-        class={basis === 'systematic' ? 'primary' : ''}
-        onclick={() => (basis = 'systematic')}>Systematic [I | P]</button
-      >
-      <button
-        class={basis === 'nonSystematic' ? 'primary' : ''}
-        onclick={() => (basis = 'nonSystematic')}>Non-systematic (shifts of g)</button
-      >
-    </div>
-    <p class="note" style="margin-top:0.8rem">
-      {#if basis === 'systematic'}
-        G = [I<sub>{g.k}</sub> | P] is {g.k}×{g.n}. Encoding leaves the message visible in the first
-        {g.k} columns and puts the CRC in the last {g.r} — the same frame long division produces.
-      {:else}
-        Every row is g(x) shifted one place further right. This spans the same code, but the message
-        is scrambled into the codeword rather than appearing verbatim, so it is not what CRC uses on
-        the wire.
-      {/if}
-    </p>
-  </div>
-
-  <div class="card">
-    <div class="card-title">Generator matrix G — {g.k} × {g.n}</div>
+    <h2 class="card-title">Generator matrix G — {g.k} × {g.n}</h2>
     <div class="scroll-x">
       <table class="gmat">
         <tbody>
           {#each visibleRows as { row, i } (i)}
-            <tr class:selected={enc.steps[i]?.used} class:unused={!enc.steps[i]?.used}>
+            {@const used = enc.steps[i]?.used}
+            <tr class:selected={used}>
               <td class="msgbit">
                 <span class="chip" class:on={message[i] === 1}>{message[i]}</span>
               </td>
@@ -101,8 +78,8 @@
               <td class="mono">
                 {#each row as bit, j}<span
                     class="cell"
-                    class:on={bit === 1}
-                    class:parity={basis === 'systematic' && j >= g.k}>{bit}</span
+                    class:on={used && bit === 1}
+                    class:parity={used && basis === 'systematic' && j >= g.k}>{bit}</span
                   >{/each}
               </td>
             </tr>
@@ -130,7 +107,7 @@
   </div>
 
   <div class="card">
-    <div class="card-title">Accumulating the XOR</div>
+    <h2 class="card-title">Accumulating the XOR</h2>
     <div class="scroll-x">
       <table>
         <thead>
@@ -175,7 +152,7 @@
   </div>
 
   <div class="card">
-    <div class="card-title">Result</div>
+    <h2 class="card-title">Cross-check</h2>
     <dl class="kv">
       <dt>Rows XORed</dt>
       <dd>{enc.selectedRows.length ? enc.selectedRows.join(' ⊕ ') : '— none —'}</dd>
@@ -252,18 +229,12 @@
     position: relative;
     background: var(--accent-fill);
     border-color: var(--accent-fill);
-    color: #c9d0ff;
-  }
-  .cell.parity.on {
     color: #ffffff;
   }
 
   table.gmat td {
     border: none;
     padding: 2px 8px;
-  }
-  tr.unused {
-    opacity: 0.4;
   }
   tr.selected .rowlabel {
     color: var(--text);

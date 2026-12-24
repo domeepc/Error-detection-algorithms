@@ -100,12 +100,12 @@
 </script>
 
 <div class="card">
-  <div class="card-title">Generator polynomial</div>
+  <h2 class="card-title">Generator polynomial</h2>
   <PolynomialPicker bind:bits={generator} bind:error={polyError} presetId="crc4-itu" />
 </div>
 
 <div class="card">
-  <div class="card-title">Architecture and message</div>
+  <h2 class="card-title">Architecture and message</h2>
   <div class="controls">
     <div class="field">
       <span class="label" id="arch-l">Architecture</span>
@@ -167,10 +167,10 @@
   <div class="error-box">{polyError}</div>
 {:else if layout}
   <div class="card instrument">
-    <div class="card-title">
+    <h2 class="card-title">
       Circuit — {layout.stages.length} flip-flops, {layout.gates.filter((g) => g.kind === 'tap').length}
       tap XOR{layout.gates.filter((g) => g.kind === 'tap').length === 1 ? '' : 's'}
-    </div>
+    </h2>
 
     {#if run}
       <div class="tape-head">
@@ -251,7 +251,7 @@
   {#if run}
     <div class="below">
       <div class="card trace-card">
-        <div class="card-title">Clock trace</div>
+        <h2 class="card-title">Clock trace</h2>
         <div class="trace-scroll">
           <table class="trace">
             <thead>
@@ -373,6 +373,7 @@
   }
   .clock-buttons {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.5rem;
   }
   .clock-buttons button {
