@@ -115,7 +115,7 @@
 </script>
 
 <div class="card">
-  <div class="card-title">Network</div>
+  <h2 class="card-title">Network</h2>
   <div class="controls">
     <div class="field field-grow">
       <label for="sn-addr">Address</label>
@@ -144,7 +144,7 @@
 
 {#if tab === 'calculator' && subnet}
   <div class="card">
-    <div class="card-title">{formatAddress(subnet.network)}/{subnet.prefix}</div>
+    <h2 class="card-title">{formatAddress(subnet.network)}/{subnet.prefix}</h2>
     <div class="grid-2">
       <dl class="kv">
         <dt>Network</dt>
@@ -186,7 +186,7 @@
       </p>
     {/if}
 
-    <div class="card-title" style="margin-top:1.5rem">Binary</div>
+    <h3 class="card-title" style="margin-top:1.5rem">Binary</h3>
     <AddressBinary
       rows={[
         { label: 'Address', value: subnet.address },
@@ -204,7 +204,7 @@
   </div>
 {:else if tab === 'split'}
   <div class="card">
-    <div class="card-title">Requirement</div>
+    <h2 class="card-title">Requirement</h2>
     <div class="segmented" role="group" aria-label="Size by">
       <button class={sizeBy === 'hosts' ? 'primary' : ''} aria-pressed={sizeBy === 'hosts'} onclick={() => (sizeBy = 'hosts')}>
         Size by hosts per subnet
@@ -232,16 +232,16 @@
     <div class="error-box">{split.error}</div>
   {:else if splitOk}
     <div class="card">
-      <div class="card-title">Derivation</div>
+      <h2 class="card-title">Derivation</h2>
       <ol class="steps">
         {#each splitOk.explanation as line}<li>{line}</li>{/each}
       </ol>
     </div>
 
     <div class="card">
-      <div class="card-title">
+      <h2 class="card-title">
         {formatAddress(splitOk.parent.network)}/{splitOk.parent.prefix} · {splitOk.parent.totalAddresses.toLocaleString()} addresses
-      </div>
+      </h2>
       {#if splitSegments.length}
         <AddressBar
           parentStart={splitOk.parent.network}
@@ -260,9 +260,9 @@
       {/if}
       {#if splitOk.subnets[splitSel]}
         {@const s = splitOk.subnets[splitSel]}
-        <div class="card-title" style="margin-top:1.75rem">
+        <h3 class="card-title" style="margin-top:1.75rem">
           Subnet #{splitSel} in binary · {formatAddress(s.network)}/{s.prefix}
-        </div>
+        </h3>
         <AddressBinary
           rows={[
             { label: 'Network', value: s.network },
@@ -280,9 +280,9 @@
     </div>
 
     <div class="card">
-      <div class="card-title">
+      <h2 class="card-title">
         Result — /{splitOk.newPrefix}, {splitOk.subnetCount.toLocaleString()} subnets of {splitOk.blockSize.toLocaleString()}
-      </div>
+      </h2>
       <div class="scroll-x">
         <table>
           <thead>
@@ -327,7 +327,7 @@
   {/if}
 {:else if tab === 'vlsm'}
   <div class="card">
-    <div class="card-title">Requirements</div>
+    <h2 class="card-title">Requirements</h2>
     <div class="req-grid">
       <span class="req-h">Name</span>
       <span class="req-h">Hosts</span>
@@ -350,9 +350,9 @@
     <div class="error-box">{plan.error}</div>
   {:else if planOk}
     <div class="card">
-      <div class="card-title">
+      <h2 class="card-title">
         {formatAddress(planOk.parent.network)}/{planOk.parent.prefix} · {planOk.parent.totalAddresses.toLocaleString()} addresses
-      </div>
+      </h2>
       <AddressBar
         parentStart={planOk.parent.network}
         parentSize={planOk.parent.totalAddresses}
@@ -363,9 +363,9 @@
       />
       {#if planOk.allocations[vlsmSel]}
         {@const a = planOk.allocations[vlsmSel]}
-        <div class="card-title" style="margin-top:1.75rem">
+        <h3 class="card-title" style="margin-top:1.75rem">
           {a.label} in binary · {formatAddress(a.info.network)}/{a.info.prefix}
-        </div>
+        </h3>
         <AddressBinary
           rows={[
             { label: 'Network', value: a.info.network },
@@ -383,7 +383,7 @@
     </div>
 
     <div class="card">
-      <div class="card-title">Allocation</div>
+      <h2 class="card-title">Allocation</h2>
       <div class="scroll-x">
         <table>
           <thead>
@@ -431,7 +431,7 @@
     </div>
 
     <div class="card">
-      <div class="card-title">Why largest-first</div>
+      <h2 class="card-title">Why largest-first</h2>
       <ol class="steps">
         {#each planOk.explanation as line}<li>{line}</li>{/each}
       </ol>
@@ -440,7 +440,7 @@
 {/if}
 
 <div class="card">
-  <div class="card-title">The general rule</div>
+  <h2 class="card-title">The general rule</h2>
   <p class="note">
     The answer depends on the requirement, so the procedure — not any single worked number — is what
     to remember:

@@ -58,7 +58,7 @@
     </thead>
     <tbody>
       {#each visible as step (step.index)}
-        <tr class:skipped={step.quotientBit === 0}>
+        <tr>
           <td>{step.index}</td>
           <td class="mono">{step.quotientBit}</td>
           <td class="mono row">
@@ -158,7 +158,7 @@
     border-color: transparent;
     background: transparent;
     color: var(--text-muted);
-    font-size: 0.6rem;
+    font-size: 0.75rem;
     height: 1rem;
     overflow: visible;
   }
@@ -189,8 +189,5 @@
   /* A lighter separator, purely for grouping bits into readable clusters. */
   .cell.gstart:not(.rule) {
     margin-left: 0.35rem;
-  }
-  tr.skipped {
-    opacity: 0.5;
   }
 </style>

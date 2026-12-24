@@ -113,7 +113,7 @@
 </script>
 
 <div class="card">
-  <div class="card-title">Algorithm</div>
+  <h2 class="card-title">Algorithm</h2>
   <div class="segmented" role="group" aria-label="Algorithm">
     <button class={algorithm === 'internet' ? 'primary' : ''} aria-pressed={algorithm === 'internet'} onclick={() => (algorithm = 'internet')}>
       Internet checksum (RFC 1071)
@@ -160,7 +160,7 @@
 </div>
 
 <div class="card">
-  <div class="card-title">Data</div>
+  <h2 class="card-title">Data</h2>
   <div class="controls">
     <div class="field" style="max-width:150px">
       <label for="cs-mode">Input as</label>
@@ -196,7 +196,7 @@
   <div class="error-box">{sent.error}</div>
 {:else if good}
   <div class="card">
-    <div class="card-title">Words</div>
+    <h2 class="card-title">Words</h2>
     <div class="scroll-x">
       <table>
         <thead>
@@ -233,7 +233,7 @@
   </div>
 
   <div class="card">
-    <div class="card-title">Step by step</div>
+    <h2 class="card-title">Step by step</h2>
     <div class="scroll-x">
       <table>
         <thead>
@@ -270,7 +270,7 @@
   </div>
 
   <div class="card">
-    <div class="card-title">Result</div>
+    <h2 class="card-title">Result</h2>
     <div class="sums">
       <div class="sum-box">
         <span class="eyebrow">Sum</span>
@@ -296,7 +296,7 @@
   </div>
 
   <div class="card">
-    <div class="card-title">Break it</div>
+    <h2 class="card-title">Break it</h2>
     <p class="note">Click any bit to flip it, or use a preset that defeats the checksum by design:</p>
 
     <div class="bit-strip" style:--cols={wordBits}>

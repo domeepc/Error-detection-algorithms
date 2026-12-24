@@ -15,7 +15,7 @@
   --text: #0f1412;
   --text-2: #3e4541;
   --text-muted: #59615c;
-  --text-faint: #a3aaa5;
+  --text-faint: #666e69;
 
   --accent: #2941e0;
   --accent-fill: #2941e0;
@@ -74,14 +74,14 @@
     --text: #e3e9e5;
     --text-2: #c3cbc6;
     --text-muted: #98a29c;
-    --text-faint: #5f6a64;
+    --text-faint: #8a948e;
 
     --accent: #9aa8ff;
     --accent-fill: #3a52eb;
     --accent-strong: #b3bdff;
     --accent-soft: #1c2244;
     --accent-line: #3a4690;
-    --bad: #d8461c;
+    --bad: #c93f17;
     --bad-text: #ff9474;
     --bad-soft: #3a1c13;
     --bad-line: #7a3219;
@@ -442,14 +442,9 @@ sup {
 }
 
 .card-title {
-  font-family: var(--mono);
-  font-size: 0.75rem;
+  font-size: 1rem;
   line-height: 1.35;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text);
-  font-weight: 600;
-  margin-bottom: 1rem;
+  margin: 0 0 1rem;
 }
 
 /* A leading title becomes the panel's label strip. */
@@ -727,6 +722,16 @@ td.mono {
   min-width: 0;
 }
 
+@media (max-width: 480px) {
+  .kv {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+  }
+  .kv dd {
+    margin-bottom: 0.6rem;
+  }
+}
+
 .steps {
   margin: 0;
   padding-left: 1.2rem;
@@ -740,7 +745,7 @@ td.mono {
 
 .grid-2 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: 1rem;
 }
 
@@ -835,7 +840,7 @@ footer.site-footer {
   flex-grow: 1;
 }
 @media (hover: hover) {
-  .segmented button:hover:not(:disabled) {
+  .segmented button:hover:not(:disabled):not(.primary):not([aria-selected='true']) {
     background: var(--surface-2);
   }
 }
@@ -1030,7 +1035,7 @@ footer.site-footer {
   gap: 1rem;
   margin-bottom: 1rem;
 }
-.step-head h3 {
+.step-head h2 {
   margin: 0;
   font-size: 1.2rem;
 }
@@ -1049,7 +1054,7 @@ footer.site-footer {
   border-color: var(--panel-accent);
   color: var(--panel-accent);
 }
-.instrument .step-head h3 {
+.instrument .step-head h2 {
   color: #ffffff;
 }
 
@@ -1103,6 +1108,9 @@ footer.site-footer {
   .instrument button:hover:not(:disabled) {
     border-color: #ffffff;
   }
+  .instrument button.primary:hover:not(:disabled) {
+    color: #111714;
+  }
 }
 
 @media (hover: hover) {
@@ -1115,6 +1123,9 @@ footer.site-footer {
   background: #ffffff;
   border-color: #ffffff;
   color: #111714;
+}
+.instrument :focus-visible {
+  outline-color: var(--panel-accent);
 }
 .instrument label {
   color: var(--panel-text);
@@ -1155,7 +1166,7 @@ footer.site-footer {
   flex-direction: column;
   justify-content: space-between;
   align-items: flex-start;
-  padding: 0.55rem 0.6rem;
+  padding: 0.55rem 0;
   border: 0;
   border-radius: 0;
   overflow: hidden;
@@ -1173,6 +1184,11 @@ footer.site-footer {
   box-shadow:
     inset 0 0 0 3px var(--surface),
     inset 0 0 0 4px var(--ink);
+}
+/* Padding sits on the labels: on the segment it would widen small subnets past their share. */
+.addrbar .name,
+.addrbar .pfx {
+  padding-inline: 0.6rem;
 }
 .addrbar .name {
   max-width: 100%;
